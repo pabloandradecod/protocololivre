@@ -117,6 +117,7 @@ function montarDashboard_(d) {
   d.setHiddenGridlines(true);
   d.setColumnWidth(1, 24);
   d.setColumnWidths(2, 9, 128);
+  d.setColumnWidth(2, 230);
   d.getRange('B2').setValue('Postura Livre · Vendas').setFontSize(20).setFontWeight('bold').setFontColor(COR.escuro);
   d.getRange('B3').setFormula('="Atualizado em "&TEXT(NOW(),"dd/mm/yyyy hh:mm")&" · fonte: webhook Hotmart"')
     .setFontColor('#6b7f7d');
