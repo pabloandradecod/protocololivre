@@ -44,7 +44,9 @@ const COR = { escuro: '#0f3d3e', medio: '#1f6f6b', claro: '#e8f3f1', borda: '#cf
 function setup() {
   const ss = SpreadsheetApp.getActive();
   ss.setSpreadsheetTimeZone(TZ);
-  ss.setSpreadsheetLocale('pt_BR');
+  // fórmulas são gravadas com sintaxe en_US; troca para pt_BR só no final
+  ss.setSpreadsheetLocale('en_US');
+  SpreadsheetApp.flush();
 
   const vendas = aba_(ss, ABA_VENDAS);
   const dash = aba_(ss, ABA_DASH);
@@ -103,6 +105,8 @@ function setup() {
   ss.moveActiveSheet(1);
   const padrao = ss.getSheetByName('Página1') || ss.getSheetByName('Sheet1') || ss.getSheetByName('Planilha1');
   if (padrao && ss.getSheets().length > 1) ss.deleteSheet(padrao);
+  SpreadsheetApp.flush();
+  ss.setSpreadsheetLocale('pt_BR');
   return 'ok';
 }
 
