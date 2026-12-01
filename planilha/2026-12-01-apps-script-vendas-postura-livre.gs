@@ -310,9 +310,9 @@ function registrarLog_(ss, evento, corpo) {
 function doGet(e) {
   const ss = SpreadsheetApp.getActive();
   const q = (e && e.parameter) || {};
+  const chave = PropertiesService.getScriptProperties().getProperty('CHAVE_GASTO');
+  if (!chave || q.chave !== chave) return json_({ ok: false, erro: 'chave' });
   if (q.acao === 'gasto') {
-    const chave = PropertiesService.getScriptProperties().getProperty('CHAVE_GASTO');
-    if (!chave || q.chave !== chave) return json_({ ok: false, erro: 'chave' });
     const dia = new Date(q.data.replace(/-/g, '/') + ' 00:00:00');
     const valor = Number(q.valor);
     const sh = ss.getSheetByName(ABA_GASTO);
