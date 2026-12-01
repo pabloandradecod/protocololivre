@@ -253,7 +253,10 @@ function gravarVenda_(ss, body) {
 
   const idProd = String(prod.id || '');
   const mapa = mapaProdutos_(ss);
-  const info = mapa[idProd] || { nome: prod.name || idProd, tipo: (p.order_bump && p.order_bump.is_order_bump) ? 'Bump' : 'Outro' };
+  const ehBump = !!(p.order_bump && p.order_bump.is_order_bump);
+  const info = Object.assign({}, mapa[idProd] || { nome: prod.name || idProd, tipo: ehBump ? 'Bump' : 'Outro' });
+  // produto cadastrado como bump mas comprado sozinho (ex.: Coluna Livre na própria página) não conta como bump
+  if (info.tipo === 'Bump' && p.order_bump && !ehBump) info.tipo = 'Avulso';
 
   const ts = p.approved_date || p.order_date || body.creation_date || Date.now();
   const dt = new Date(Number(ts));
